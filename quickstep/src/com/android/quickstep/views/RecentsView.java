@@ -3547,6 +3547,76 @@ public abstract class RecentsView<
         mContainer.getStatsLogManager().logger().log(LAUNCHER_TASK_CLEAR_ALL);
     }
 
+    // ---- [extras] recents 任务锁定（最小实现，存储用独立 SharedPreferences）----
+    private static final String LOCK_PREFS = "recents_lock";
+    private static final String LOCK_KEY = "locked_apps";
+
+    private android.content.SharedPreferences lockPrefs() {
+        return mContainer.asContext().getSharedPreferences(LOCK_PREFS, android.content.Context.MODE_PRIVATE);
+    }
+
+    @NonNull
+    private String getLockKey(@NonNull Task task) {
+        String packageName = task.key.getPackageName();
+        if (packageName == null) {
+            return "";
+        }
+        return task.key.userId + "|" + packageName;
+    }
+
+    @NonNull
+    private Set<String> getLockedRecentsApps() {
+        Set<String> locked = lockPrefs().getStringSet(LOCK_KEY, null);
+        return locked == null ? Collections.emptySet() : new HashSet<>(locked);
+    }
+
+    private void saveLockedRecentsApps(@NonNull Set<String> lockedApps) {
+        lockPrefs().edit().putStringSet(LOCK_KEY, new HashSet<>(lockedApps)).apply();
+    }
+
+    /** 该任务是否被用户锁定（锁定后：菜单显示“解锁”、卡片显示锁图标、清空全部会跳过） */
+    public boolean isTaskLocked(@NonNull Task task) {
+        String key = getLockKey(task);
+        return !key.isEmpty() && getLockedRecentsApps().contains(key);
+    }
+
+    public boolean isTaskViewLocked(@NonNull TaskView taskView) {
+        for (TaskContainer taskContainer : taskView.getTaskContainers()) {
+            if (isTaskLocked(taskContainer.getTask())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void setTaskLocked(@NonNull Task task, boolean isLocked) {
+        String key = getLockKey(task);
+        if (key.isEmpty()) {
+            return;
+        }
+        Set<String> lockedApps = new HashSet<>(getLockedRecentsApps());
+        if (isLocked) {
+            lockedApps.add(key);
+        } else {
+            lockedApps.remove(key);
+        }
+        saveLockedRecentsApps(lockedApps);
+    }
+
+    /** 锁定任务对应的 AM taskId 集合，用于“清空全部”时跳过 */
+    @NonNull
+    public Set<Integer> getLockedTaskIds() {
+        Set<Integer> ids = new HashSet<>();
+        for (TaskView taskView : getTaskViews()) {
+            if (isTaskViewLocked(taskView)) {
+                for (TaskContainer taskContainer : taskView.getTaskContainers()) {
+                    ids.add(taskContainer.getTask().key.id);
+                }
+            }
+        }
+        return ids;
+    }
+
     private void createDesk() {
         SystemUiProxy.INSTANCE
                 .get(getContext())

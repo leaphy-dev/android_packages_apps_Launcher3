@@ -340,6 +340,7 @@ object TaskOverlayModule {
             TaskShortcutFactory.PIN,
             TaskShortcutFactory.INSTALL,
             TaskShortcutFactory.FREE_FORM,
+            TaskShortcutFactory.LOCK_TOGGLE,
             desktopShortcutFactory,
             externalDisplayShortcutFactory,
             aspectRatioSystemShortcutFactory,

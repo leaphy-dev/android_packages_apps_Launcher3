@@ -333,24 +333,42 @@ constructor(
 
     /** Dismisses all */
     fun dismissAllTasks() {
-        val allDismissSprings =
+        // [extras] 跳过已锁定的任务（锁定语义：不被“全部清除”移除，也不能划掉）
+        val dismissibleTaskViews =
             recentsView.mUtils.taskViews
                 .reversed()
-                .filter { taskView -> recentsView.isTaskViewVisible(taskView) }
-                .mapNotNull { createDismissedTaskViewSpringAnimation(it) }
+                .filter { taskView ->
+                    recentsView.isTaskViewVisible(taskView) &&
+                        !recentsView.isTaskViewLocked(taskView)
+                }
+
+        if (dismissibleTaskViews.isEmpty()) {
+            recentsView.startHome()
+            recentsView.onDismissAnimationEnds()
+            InteractionJankMonitorWrapper.end(Cuj.CUJ_LAUNCHER_OVERVIEW_CLEAR_ALL)
+            return
+        }
+
+        val allDismissSprings =
+            dismissibleTaskViews.mapNotNull { createDismissedTaskViewSpringAnimation(it) }
         SpringSet(SpringAnimation(FloatValueHolder()).setSpring(SpringForce(1f)))
             .playTogether(allDismissSprings)
             .addEndListener {
                 with(recentsView) {
                     // Remove desktops first, since desks can be empty (so they have no recent
                     // tasks), and closing all tasks on a desk doesn't always necessarily mean that
-                    // the desk will be removed. So, there are no guarantees that the below call to
-                    // `ActivityManagerWrapper::removeAllRecentTasks()` will be enough.
+                    // the desk will be removed.
                     systemUiProxy.removeAllDesks(DesktopModeTransitionSource.RECENTS)
 
-                    // Remove all the task views now
                     finishRecentsAnimation(/* toHome */ true, /* shouldPip */ false) {
-                        uiHelperExecutor.execute { activityManagerWrapper.removeAllRecentTasks() }
+                        // [extras] 只移除未锁定任务的 AM 记录；锁定任务保留（视图中会重新出现）
+                        val idsToRemove = dismissibleTaskViews
+                            .flatMap { it.taskContainers }
+                            .map { it.task.key.id }
+                            .toSet()
+                        uiHelperExecutor.execute {
+                            idsToRemove.forEach { activityManagerWrapper.removeTask(it) }
+                        }
                         removeAllTaskViews()
                         if (!mUtils.isInDesktopFirstMode()) {
                             startHome()

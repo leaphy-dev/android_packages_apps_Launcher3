@@ -45,6 +45,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.animation.doOnCancel
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import com.android.app.animation.Interpolators
 import com.android.app.tracing.traceSection
@@ -574,6 +575,7 @@ constructor(
     @Inject lateinit var coroutineScope: CoroutineScope
     private val coroutineJobs = mutableListOf<Job>()
     private var taskDismissButton: FrameLayout? = null
+    private var lockStateView: View? = null
     private var taskDismissButtonAnimator: ObjectAnimator? = null
     private var taskDismissButtonEnabled: Boolean = false
 
@@ -847,6 +849,8 @@ constructor(
         super.onFinishInflate()
         inflateViewStubs()
         taskDismissButton = findViewById(R.id.task_dismiss_button)
+        lockStateView = findViewById(R.id.lock_state)
+        lockStateView = findViewById(R.id.lock_state)
     }
 
     fun onIntersectScreenEdgeChanged(intersectsScreenEdge: Boolean) {
@@ -1155,6 +1159,11 @@ constructor(
      * Returns the TaskContainer corresponding to a given taskId, or null if the TaskView does not
      * contain a Task with that ID.
      */
+    /** [extras] 根据锁定状态显示卡片上的锁图标 */
+    fun updateLockStateUi() {
+        lockStateView?.isVisible = recentsView?.isTaskViewLocked(this) == true
+    }
+
     fun getTaskContainerById(taskId: Int) = taskContainers.firstOrNull { it.task.key.id == taskId }
 
     /** Check if given `taskId` is tracked in this view */

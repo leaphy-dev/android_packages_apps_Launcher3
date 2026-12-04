@@ -540,4 +540,68 @@ public interface TaskShortcutFactory {
             return createSingletonShortcutList(modalStateSystemShortcut);
         }
     };
+    // ---- [extras] 小窗入口（与 AOSP freeform 菜单并列，不改原项）----
+    TaskShortcutFactory FLOATING_WINDOW = new TaskShortcutFactory() {
+        @Override
+        public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
+                TaskContainer taskContainer) {
+            final Task task = taskContainer.getTask();
+            if (!task.isDockable || task.getTopComponent() == null) {
+                return null;
+            }
+            return Collections.singletonList(
+                    new FloatingWindowShortcut(container, taskContainer));
+        }
+
+        @Override
+        public boolean showForGroupedTask() {
+            return true;
+        }
+    };
+
+    class FloatingWindowShortcut extends SystemShortcut<RecentsViewContainer> {
+        private final TaskContainer mTaskContainer;
+
+        FloatingWindowShortcut(RecentsViewContainer target, TaskContainer taskContainer) {
+            super(R.drawable.ic_lock, R.string.recent_task_option_floating,
+                    target, taskContainer.getItemInfo(), taskContainer.getTaskView());
+            mTaskContainer = taskContainer;
+        }
+
+        @Override
+        public void onClick(View view) {
+            dismissTaskMenuView();
+            final Task task = mTaskContainer.getTask();
+            if (task == null) {
+                return;
+            }
+            enterFloating(mTaskContainer.getTaskView().getContext(), task.key.id);
+        }
+    }
+
+    /** 置前 + 交给 WMS 缩放；两个入口（菜单 / 角落拖放）共用 */
+    static void enterFloating(android.content.Context context, int taskId) {
+        try {
+            android.app.ActivityTaskManager.getService()
+                    .startActivityFromRecents(taskId, null);
+        } catch (Throwable t) {
+            Log.e("FloatingWindow", "startActivityFromRecents failed", t);
+            return;
+        }
+        final android.util.DisplayMetrics dm = context.getResources().getDisplayMetrics();
+        final int w = dm.widthPixels * 8 / 10;
+        final int h = dm.heightPixels * 6 / 10;
+        final int left = (dm.widthPixels - w) / 2;
+        final int top = (dm.heightPixels - h) / 3;
+        final android.graphics.Rect rect =
+                new android.graphics.Rect(left, top, left + w, top + h);
+        try {
+            android.app.ActivityTaskManager.getService()
+                    .setFloatingWindow(taskId, rect, true);
+            Log.i("FloatingWindow", "enter task=" + taskId + " rect=" + rect);
+        } catch (Throwable t) {
+            Log.e("FloatingWindow", "setFloatingWindow failed", t);
+        }
+    }
+
 }

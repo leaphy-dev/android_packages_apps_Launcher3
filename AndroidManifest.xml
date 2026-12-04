@@ -21,6 +21,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.android.launcher3">
+    <!-- [extras] 小窗入口：把最近任务置前 -->
+    <uses-permission android:name="android.permission.START_TASKS_FROM_RECENTS" />
     <uses-sdk android:targetSdkVersion="33" android:minSdkVersion="30"/>
     <!--
     Manifest entries specific to Launcher3. This is merged with AndroidManifest-common.xml.

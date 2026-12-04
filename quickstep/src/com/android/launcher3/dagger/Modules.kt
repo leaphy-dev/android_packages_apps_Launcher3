@@ -339,7 +339,6 @@ object TaskOverlayModule {
             TaskShortcutFactory.SPLIT_SELECT,
             TaskShortcutFactory.PIN,
             TaskShortcutFactory.INSTALL,
-            TaskShortcutFactory.FREE_FORM,
             TaskShortcutFactory.LOCK_TOGGLE,
             desktopShortcutFactory,
             externalDisplayShortcutFactory,

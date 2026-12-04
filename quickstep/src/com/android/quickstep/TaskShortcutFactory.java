@@ -580,27 +580,27 @@ public interface TaskShortcutFactory {
     }
 
     /** Brings the task to the front and asks the window manager to float it. */
+    /**
+     * Launches the task as a real freeform window: the window manager owns the window from
+     * here on, so the app re-lays out for the new size and touch input reaches the app.
+     */
     static void enterFloating(android.content.Context context, int taskId) {
-        try {
-            android.app.ActivityTaskManager.getService()
-                    .startActivityFromRecents(taskId, null);
-        } catch (Throwable t) {
-            Log.e("FloatingWindow", "startActivityFromRecents failed", t);
-            return;
-        }
         final android.util.DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        final int w = dm.widthPixels * 8 / 10;
-        final int h = dm.heightPixels * 6 / 10;
+        final int w = Math.min(dm.widthPixels * 2 / 3, (int) (420 * dm.density));
+        final int h = Math.min(dm.heightPixels * 3 / 5, (int) (760 * dm.density));
         final int left = (dm.widthPixels - w) / 2;
-        final int top = (dm.heightPixels - h) / 3;
+        final int top = Math.max((dm.heightPixels - h) / 3, (int) (72 * dm.density));
         final android.graphics.Rect rect =
                 new android.graphics.Rect(left, top, left + w, top + h);
+        final android.app.ActivityOptions options = android.app.ActivityOptions.makeBasic();
+        options.setLaunchWindowingMode(WINDOWING_MODE_FREEFORM);
+        options.setLaunchBounds(rect);
         try {
-            android.app.ActivityTaskManager.getService()
-                    .setFloatingWindow(taskId, rect, true);
+            ActivityManagerWrapper.getInstance()
+                    .startActivityFromRecents(taskId, options.toBundle());
             Log.i("FloatingWindow", "enter task=" + taskId + " rect=" + rect);
         } catch (Throwable t) {
-            Log.e("FloatingWindow", "setFloatingWindow failed", t);
+            Log.e("FloatingWindow", "freeform launch failed", t);
         }
     }
 

@@ -213,7 +213,7 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
         screenshotButton.setOnClickListener(this);
         mSplitButton = findViewById(R.id.action_split);
         mSplitButton.setOnClickListener(this);
-        // [extras] 原生「全部清除」按钮
+        // Clear-all button.
         View clearAllButton = findViewById(R.id.action_clear_all);
         if (clearAllButton != null) {
             clearAllButton.setOnClickListener(this);
@@ -241,7 +241,7 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
         } else if (id == R.id.action_split) {
             mCallbacks.onSplit();
         } else if (id == R.id.action_clear_all) {
-            // [extras] 原生「全部清除」
+            // Clear all tasks.
             mCallbacks.onClearAll();
         } else if (id == R.id.action_save_app_pair) {
             mCallbacks.onSaveAppPair();

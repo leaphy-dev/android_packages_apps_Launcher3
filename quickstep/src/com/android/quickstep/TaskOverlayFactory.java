@@ -397,7 +397,7 @@ public class TaskOverlayFactory {
                 endLiveTileMode(TaskOverlay.this::enterSplitSelect);
             }
 
-            // [extras] 原生「全部清除」：走 RecentsView 的清空动画路径
+            // Clear all tasks through the RecentsView dismissal animation.
             public void onClearAll() {
                 RecentsView recentsView = mTaskContainer.getTaskView().getRecentsView();
                 if (recentsView != null) {

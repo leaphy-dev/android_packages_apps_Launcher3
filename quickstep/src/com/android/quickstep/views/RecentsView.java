@@ -3540,7 +3540,7 @@ public abstract class RecentsView<
         }
     }
 
-    // [extras] 供概览操作栏的「全部清除」按钮调用（锁定任务会被跳过）
+    // Entry point for the overview clear-all button; locked tasks are skipped.
     public void dismissAllTasksFromActions() {
         dismissAllTasks(null);
     }
@@ -3552,7 +3552,7 @@ public abstract class RecentsView<
         mContainer.getStatsLogManager().logger().log(LAUNCHER_TASK_CLEAR_ALL);
     }
 
-    // ---- [extras] recents 任务锁定（最小实现，存储用独立 SharedPreferences）----
+    // Task lock state, persisted in a dedicated SharedPreferences file.
     private static final String LOCK_PREFS = "recents_lock";
     private static final String LOCK_KEY = "locked_apps";
 
@@ -3579,7 +3579,10 @@ public abstract class RecentsView<
         lockPrefs().edit().putStringSet(LOCK_KEY, new HashSet<>(lockedApps)).apply();
     }
 
-    /** 该任务是否被用户锁定（锁定后：菜单显示“解锁”、卡片显示锁图标、清空全部会跳过） */
+    /**
+     * Whether the task is locked by the user: the menu shows 'unlock', the card shows a
+     * lock badge and clear-all skips the task.
+     */
     public boolean isTaskLocked(@NonNull Task task) {
         String key = getLockKey(task);
         return !key.isEmpty() && getLockedRecentsApps().contains(key);
@@ -3608,7 +3611,7 @@ public abstract class RecentsView<
         saveLockedRecentsApps(lockedApps);
     }
 
-    /** 锁定任务对应的 AM taskId 集合，用于“清空全部”时跳过 */
+    /** Task ids of locked tasks, used to skip them when clearing all. */
     @NonNull
     public Set<Integer> getLockedTaskIds() {
         Set<Integer> ids = new HashSet<>();

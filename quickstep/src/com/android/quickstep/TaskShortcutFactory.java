@@ -396,7 +396,7 @@ public interface TaskShortcutFactory {
         }
     };
 
-    /** [extras] 锁定/解锁最近任务 */
+    /** Toggles the lock state of a recent task. */
     TaskShortcutFactory LOCK_TOGGLE = new TaskShortcutFactory() {
         @Override
         public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
@@ -540,7 +540,7 @@ public interface TaskShortcutFactory {
             return createSingletonShortcutList(modalStateSystemShortcut);
         }
     };
-    // ---- [extras] 小窗入口（与 AOSP freeform 菜单并列，不改原项）----
+    /** Floating window entry; coexists with the AOSP freeform item. */
     TaskShortcutFactory FLOATING_WINDOW = new TaskShortcutFactory() {
         @Override
         public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
@@ -579,7 +579,7 @@ public interface TaskShortcutFactory {
         }
     }
 
-    /** 置前 + 交给 WMS 缩放；两个入口（菜单 / 角落拖放）共用 */
+    /** Brings the task to the front and asks the window manager to float it. */
     static void enterFloating(android.content.Context context, int taskId) {
         try {
             android.app.ActivityTaskManager.getService()

@@ -1159,7 +1159,7 @@ constructor(
      * Returns the TaskContainer corresponding to a given taskId, or null if the TaskView does not
      * contain a Task with that ID.
      */
-    /** [extras] 根据锁定状态显示卡片上的锁图标 */
+    /** Shows the lock badge on the task thumbnail. */
     fun updateLockStateUi() {
         lockStateView?.isVisible = recentsView?.isTaskViewLocked(this) == true
     }

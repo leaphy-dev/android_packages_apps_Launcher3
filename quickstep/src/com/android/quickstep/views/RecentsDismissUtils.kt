@@ -333,7 +333,7 @@ constructor(
 
     /** Dismisses all */
     fun dismissAllTasks() {
-        // [extras] 跳过已锁定的任务（锁定语义：不被“全部清除”移除，也不能划掉）
+        // Locked tasks are neither dismissed by clear-all nor swiped away.
         val dismissibleTaskViews =
             recentsView.mUtils.taskViews
                 .reversed()
@@ -361,7 +361,7 @@ constructor(
                     systemUiProxy.removeAllDesks(DesktopModeTransitionSource.RECENTS)
 
                     finishRecentsAnimation(/* toHome */ true, /* shouldPip */ false) {
-                        // [extras] 只移除未锁定任务的 AM 记录；锁定任务保留（视图中会重新出现）
+                        // Only remove AM records of unlocked tasks; locked ones stay.
                         val idsToRemove = dismissibleTaskViews
                             .flatMap { it.taskContainers }
                             .map { it.task.key.id }

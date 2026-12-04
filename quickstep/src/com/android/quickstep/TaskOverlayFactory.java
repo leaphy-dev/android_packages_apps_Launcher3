@@ -397,6 +397,14 @@ public class TaskOverlayFactory {
                 endLiveTileMode(TaskOverlay.this::enterSplitSelect);
             }
 
+            // [extras] 原生「全部清除」：走 RecentsView 的清空动画路径
+            public void onClearAll() {
+                RecentsView recentsView = mTaskContainer.getTaskView().getRecentsView();
+                if (recentsView != null) {
+                    recentsView.dismissAllTasksFromActions();
+                }
+            }
+
             public void onSaveAppPair() {
                 endLiveTileMode(TaskOverlay.this::saveAppPair);
             }
@@ -413,6 +421,9 @@ public class TaskOverlayFactory {
 
         /** User wants to start split screen with current app. */
         void onSplit();
+
+        /** [extras] User has indicated they want to clear all tasks. */
+        void onClearAll();
 
         /** User wants to save an app pair with current group of apps. */
         void onSaveAppPair();

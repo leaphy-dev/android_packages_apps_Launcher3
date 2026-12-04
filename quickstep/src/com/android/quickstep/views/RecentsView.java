@@ -3540,6 +3540,11 @@ public abstract class RecentsView<
         }
     }
 
+    // [extras] 供概览操作栏的「全部清除」按钮调用（锁定任务会被跳过）
+    public void dismissAllTasksFromActions() {
+        dismissAllTasks(null);
+    }
+
     @SuppressWarnings("unused")
     private void dismissAllTasks(View view) {
         InteractionJankMonitorWrapper.begin(this, Cuj.CUJ_LAUNCHER_OVERVIEW_CLEAR_ALL);

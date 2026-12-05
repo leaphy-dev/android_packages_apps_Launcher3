@@ -586,10 +586,14 @@ public interface TaskShortcutFactory {
      */
     static void enterFloating(android.content.Context context, int taskId) {
         final android.util.DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        final int w = Math.min(dm.widthPixels * 2 / 3, (int) (420 * dm.density));
-        final int h = Math.min(dm.heightPixels * 3 / 5, (int) (760 * dm.density));
+        final int w = (int) (dm.widthPixels * 0.50f);
+        int h = (int) (w * 16f / 9f);
+        final int maxH = (int) (dm.heightPixels * 0.92f);
+        if (h > maxH) {
+            h = maxH;
+        }
         final int left = (dm.widthPixels - w) / 2;
-        final int top = Math.max((dm.heightPixels - h) / 3, (int) (72 * dm.density));
+        final int top = Math.max((dm.heightPixels - h) / 2, (int) (56 * dm.density));
         final android.graphics.Rect rect =
                 new android.graphics.Rect(left, top, left + w, top + h);
         final android.app.ActivityOptions options = android.app.ActivityOptions.makeBasic();
@@ -597,7 +601,7 @@ public interface TaskShortcutFactory {
         options.setLaunchBounds(rect);
         try {
             ActivityManagerWrapper.getInstance()
-                    .startActivityFromRecents(taskId, options.toBundle());
+                    .startActivityFromRecents(taskId, options);
             Log.i("FloatingWindow", "enter task=" + taskId + " rect=" + rect);
         } catch (Throwable t) {
             Log.e("FloatingWindow", "freeform launch failed", t);

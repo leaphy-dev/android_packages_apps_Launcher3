@@ -3541,6 +3541,7 @@ public abstract class RecentsView<
     }
 
     // Entry point for the overview clear-all button; locked tasks are skipped.
+    // EXTRA(clear-all): entry point for the overview clear-all action.
     public void dismissAllTasksFromActions() {
         dismissAllTasks(null);
     }
@@ -3583,6 +3584,7 @@ public abstract class RecentsView<
      * Whether the task is locked by the user: the menu shows 'unlock', the card shows a
      * lock badge and clear-all skips the task.
      */
+    // EXTRA(recents-lock): lock state is persisted per app in shared preferences.
     public boolean isTaskLocked(@NonNull Task task) {
         String key = getLockKey(task);
         return !key.isEmpty() && getLockedRecentsApps().contains(key);

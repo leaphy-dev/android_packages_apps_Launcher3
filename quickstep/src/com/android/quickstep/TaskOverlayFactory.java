@@ -397,6 +397,7 @@ public class TaskOverlayFactory {
                 endLiveTileMode(TaskOverlay.this::enterSplitSelect);
             }
 
+            // EXTRA(clear-all): clear-all action of the overview actions view.
             // Clear all tasks through the RecentsView dismissal animation.
             public void onClearAll() {
                 RecentsView recentsView = mTaskContainer.getTaskView().getRecentsView();

@@ -339,6 +339,7 @@ object TaskOverlayModule {
             TaskShortcutFactory.SPLIT_SELECT,
             TaskShortcutFactory.PIN,
             TaskShortcutFactory.INSTALL,
+            // EXTRA(recents-lock): lock entry.
             TaskShortcutFactory.LOCK_TOGGLE,
             desktopShortcutFactory,
             externalDisplayShortcutFactory,
@@ -347,6 +348,7 @@ object TaskOverlayModule {
             TaskShortcutFactory.SAVE_APP_PAIR,
             TaskShortcutFactory.SCREENSHOT,
             TaskShortcutFactory.MODAL,
+            // EXTRA(floating-window): floating window entry.
             TaskShortcutFactory.FLOATING_WINDOW,
         )
 }

@@ -1160,6 +1160,7 @@ constructor(
      * contain a Task with that ID.
      */
     /** Shows the lock badge on the task thumbnail. */
+    // EXTRA(recents-lock): keeps the thumbnail badge in sync with the lock state.
     fun updateLockStateUi() {
         lockStateView?.isVisible = recentsView?.isTaskViewLocked(this) == true
     }

@@ -397,6 +397,7 @@ public interface TaskShortcutFactory {
     };
 
     /** Toggles the lock state of a recent task. */
+    // EXTRA(recents-lock): lock/unlock entry for the task menu.
     TaskShortcutFactory LOCK_TOGGLE = new TaskShortcutFactory() {
         @Override
         public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
@@ -541,6 +542,7 @@ public interface TaskShortcutFactory {
         }
     };
     /** Floating window entry; coexists with the AOSP freeform item. */
+    // EXTRA(floating-window): task menu entry that opens the task as a floating window.
     TaskShortcutFactory FLOATING_WINDOW = new TaskShortcutFactory() {
         @Override
         public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
@@ -584,6 +586,7 @@ public interface TaskShortcutFactory {
      * Launches the task as a real freeform window: the window manager owns the window from
      * here on, so the app re-lays out for the new size and touch input reaches the app.
      */
+    // EXTRA(floating-window): SystemUI owns the chrome, the window manager owns the window.
     static void enterFloating(android.content.Context context, int taskId) {
         final android.util.DisplayMetrics dm = context.getResources().getDisplayMetrics();
         final int w = (int) (dm.widthPixels * 0.50f);

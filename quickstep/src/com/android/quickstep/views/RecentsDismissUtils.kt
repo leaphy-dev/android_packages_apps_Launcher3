@@ -333,6 +333,7 @@ constructor(
 
     /** Dismisses all */
     fun dismissAllTasks() {
+        // EXTRA(recents-lock): locked tasks are neither dismissed by clear-all nor swiped away.
         // Locked tasks are neither dismissed by clear-all nor swiped away.
         val dismissibleTaskViews =
             recentsView.mUtils.taskViews

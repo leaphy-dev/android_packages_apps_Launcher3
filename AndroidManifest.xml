@@ -22,6 +22,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.android.launcher3">
     <!-- Floating window entry: brings a recent task to the foreground. -->
+    <!-- EXTRA(floating-window): the entry launches a recent task in freeform. -->
     <uses-permission android:name="android.permission.START_TASKS_FROM_RECENTS" />
     <uses-sdk android:targetSdkVersion="33" android:minSdkVersion="30"/>
     <!--

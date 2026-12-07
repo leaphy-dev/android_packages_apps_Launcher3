@@ -241,6 +241,7 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
         } else if (id == R.id.action_split) {
             mCallbacks.onSplit();
         } else if (id == R.id.action_clear_all) {
+            // EXTRA(clear-all): dispatch through the recents dismissal animation.
             // Clear all tasks.
             mCallbacks.onClearAll();
         } else if (id == R.id.action_save_app_pair) {

@@ -65,6 +65,7 @@
         android:inflatedId="@id/bottomRight_digital_wellbeing_toast"
         android:layout_width="match_parent"
         android:layout_height="@dimen/digital_wellbeing_toast_height" />
+    <!-- EXTRA(recents-lock): badge shown when the task is locked. -->
     <ImageView
         android:id="@+id/lock_state"
         android:layout_width="@dimen/task_thumbnail_app_lock_icon_size"
